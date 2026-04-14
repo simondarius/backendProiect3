@@ -42,9 +42,13 @@ def handle_financialBert():
     label_map = FINANCIAL_BERT.config.id2label
     response = {label_map[i]: result[i].item() for i in range(len(result))}
     return jsonify(response)
+
+@app.route("/health")
+def handle_health():
+    return jsonify({'status':'ok'})
+
 @app.route("/")
 def handle_index():
     return jsonify({'name':'Model inference api','available_models':'none'})
 
 app.run()
-
