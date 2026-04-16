@@ -46,5 +46,9 @@ def handle_financialBert():
 def handle_index():
     return jsonify({'name':'Model inference api','available_models':'none'})
 
-app.run()
+@app.route("/health", methods=['GET'])
+def handle_health():
+    return jsonify({'status': 'ok'})
 
+if __name__ == "__main__":
+    app.run()
